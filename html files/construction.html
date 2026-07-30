@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abhisarga - Construction</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:wght@200..800&display=swap"
+        rel="stylesheet">
+
+    <!-- GSAP & Three.js for WebGL Slider -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <style>
+        /* 
+           UNIVERSAL RESET & BASICS
+           - explicit overflow handling to ensure 'sticky' parents don't break it.
+           - !important usages added to override potential external stylesheet conflicts.
+        */
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: auto !important;
+            /* Allow content to dictate height */
+            min-height: 100vh;
+
+            /* CRITICAL: sticky requires ancestors to have overflow: visible (or clip) */
+            overflow-x: clip !important;
+            overflow-y: visible !important;
+
+            scroll-behavior: smooth;
+        }
+
+        /* Ensure main container also respects this */
+        main {
+            overflow-x: clip !important;
+            overflow-y: visible !important;
+        }
+
+        /* Typography */
+        .font-luxury {
+            font-family: 'Playfair Display', serif;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        /* Custom Scrollbar */
+        .hide-scroll::-webkit-scrollbar {
+            display: none;
+        }
+
+        .hide-scroll {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Animations */
+        .fade-in-up {
+            animation: fadeInUp 0.8s ease-out forwards;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .delay-100 {
+            animation-delay: 100ms;
+        }
+
+        .hero-overlay {
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.3) 40%, rgba(0, 0, 0, 0) 100%);
+        }
+
+        /* 
+           CORE STICKY ARCHITECTURE
+           - Using !important to FORCE sticky behavior over any framework resets
+        */
+
+        /* Main Hero: Fixed at back (z-0) */
+        #main-hero-sticky {
+            position: -webkit-sticky !important;
+            position: sticky !important;
+            top: 0;
+            height: 100vh;
+            width: 100%;
+            z-index: 0;
+            will-change: transform;
+        }
+
+        /* Project Wrappers */
+        .project-wrapper {
+            position: relative !important;
+            width: 100%;
+            background-color: transparent;
+            overflow: visible !important;
+            /* Ensure wrapper doesn't clip sticky children */
+        }
+
+        .project-hero-sticky {
+            position: -webkit-sticky !important;
+            position: sticky !important;
+            top: 0;
+            height: 100vh;
+            width: 100%;
+            will-change: transform;
+            /* z-index handled by inline classes */
+        }
+
+        .project-content-scroll {
+            position: relative !important;
+            /* z-index handled by inline classes */
+        }
+
+        /* WebGL Slider Styles */
+        .webgl-slider-container canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            outline: none;
+        }
+
+        .slider-nav-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 4rem;
+            height: 4rem;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 20;
+            backdrop-filter: blur(8px);
+            transition: all 0.3s;
+            font-size: 1.5rem;
+        }
+
+        .slider-nav-btn:hover {
+            background: rgba(255, 255, 255, 1);
+            color: black;
+            border-color: white;
+        }
+
+        .slider-prev-btn {
+            left: 2rem;
+        }
+
+        .slider-next-btn {
+            right: 2rem;
+        }
+
+        .slide-nav-item {
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            border-radius: 999px;
+            background-color: rgba(255, 255, 255, 0.2);
+            transition: background-color 0.3s;
+        }
+
+        .slide-nav-item:hover {
+            background-color: rgba(255, 255, 255, 0.4);
+        }
+
+        .slide-progress-fill {
+            position: absolute;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            width: 0%;
+            background-color: #fff;
+            opacity: 0;
+        }
+    </style>
+</head>
+
+<body class="bg-[#F4F7FA] text-[#1A1A1A] antialiased">
+
+    <!-- MAIN CONTAINER -->
+    <!-- App Wrapper: Added overflow-x-clip -->
+    <main class="w-full relative overflow-x-clip">
+
+        <!-- ============================================== -->
+        <!-- 1. MAIN HERO (The "Base" Layer)                -->
+        <!-- ============================================== -->
+        <!-- Sticky, Z-0. Sticks until 'main' ends or covered. -->
+        <div id="main-hero-sticky" class="bg-black z-[0]">
+            <img src="https://cdn.prod.website-files.com/6943babac483cf456001ae48/6953b3fde29fa729cbf36888_abhisarga%201.jpg"
+                alt="Main Hero" class="absolute inset-0 w-full h-full object-cover opacity-70">
+            <div class="absolute inset-0 hero-overlay"></div>
+
+            <div class="absolute bottom-0 left-0 w-full p-8 sm:p-12 lg:p-20 z-10">
+                <div class="max-w-7xl mx-auto">
+                    <!-- Adjusted Title Size -->
+                    <h1
+                        class="text-6xl sm:text-7xl md:text-8xl lg:text-9xl font-luxury mb-4 text-white opacity-20 leading-none select-none fade-in-up">
+                        CONSTRUCTION
+                    </h1>
+                    <div class="pl-2 md:pl-4 border-l-2 border-white/40 fade-in-up delay-100">
+                        <p class="text-2xl md:text-3xl lg:text-5xl font-luxury italic leading-tight mb-2 text-white">
+                            Evolved Landmarks.
+                        </p>
+                        <p class="text-xs md:text-sm tracking-[0.3em] font-bold uppercase text-white/70">
+                            Masterpieces in Steel & Concrete
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- ============================================== -->
+        <!-- 2. SHLOKA PROJECT WRAPPER                      -->
+        <!-- ============================================== -->
+        <div class="project-wrapper">
+
+            <!-- Shloka Sticky Hero: z-[10] -->
+            <div class="project-hero-sticky bg-gray-900 z-[10]">
+                <img src="https://cdn.prod.website-files.com/6943babac483cf456001ae48/6953b3fde29fa729cbf36888_abhisarga%201.jpg"
+                    alt="Shloka Hero" class="absolute inset-0 w-full h-full object-cover">
+                <div class="absolute inset-0 hero-overlay"></div>
+
+                <div class="absolute bottom-0 left-0 w-full p-8 sm:p-12 lg:p-20 z-10">
+                    <div class="max-w-7xl mx-auto">
+                        <span
+                            class="inline-block mb-4 px-4 py-1.5 rounded-full border border-white/20 text-[10px] md:text-xs tracking-[0.3em] font-bold uppercase bg-white/10 text-white backdrop-blur-md">
+                            Completed & Delivered
+                        </span>
+                        <h2 class="text-6xl md:text-7xl lg:text-8xl font-luxury text-white mb-2">SHLOKA</h2>
+                        <div class="pl-2 md:pl-4 border-l-2 border-white/40">
+                            <p class="text-xl md:text-3xl text-white/80 italic font-luxury">Banjara Hills, Hyderabad</p>
+                            <p class="text-3xl md:text-5xl font-luxury italic text-white mt-4">A Landmark ORC</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Shloka Scroll Content: z-[20] -->
+            <div class="project-content-scroll py-24 bg-white z-[20]">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-24">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+                        <div class="space-y-6 order-2 lg:order-1">
+                            <span class="text-black/40 text-xs tracking-[0.3em] font-bold uppercase">01 / The
+                                Location</span>
+                            <h3 class="text-3xl md:text-4xl font-luxury leading-tight">Ideally <br><span
+                                    class="italic text-gray-500">Located</span></h3>
+                            <p class="text-gray-600 leading-relaxed text-lg">
+                                Abhisarga’s project at Banjara Hills unveils in the form of Shloka — a landmark ORC.
+                                Once, lush green wooded hills that housed Hyderabad’s royalty, Banjara Hills is the
+                                preferred destination to live and work.
+                            </p>
+                            <p class="text-gray-600 leading-relaxed text-lg">
+                                To cater to the superior standards of this uber-rich clientele, Banjara Hills has a
+                                great mix of modern commercial & residential infrastructure.
+                            </p>
+                        </div>
+                        <div
+                            class="relative order-1 lg:order-2 group overflow-hidden rounded-2xl aspect-[4/3] shadow-lg">
+                            <img src="https://cdn.prod.website-files.com/6943babac483cf456001ae48/6953b3da8f783f39213c9d74_sloka%20location.jpg"
+                                alt="Location"
+                                class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-1000">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+                        <div class="relative order-1 group overflow-hidden rounded-2xl aspect-[4/3] shadow-lg">
+                            <img src="https://cdn.prod.website-files.com/6943babac483cf456001ae48/6953b3da0e98731ab9f579bb_sloka%20neighbourhood.jpg"
+                                alt="Neighbourhood"
+                                class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-1000">
+                        </div>
+                        <div class="space-y-6 order-2">
+                            <span class="text-black/40 text-xs tracking-[0.3em] font-bold uppercase">02 / The
+                                Neighbourhood</span>
+                            <h3 class="text-3xl md:text-4xl font-luxury leading-tight">Global <br><span
+                                    class="italic text-gray-500">Brands</span></h3>
+                            <p class="text-gray-600 leading-relaxed text-lg">
+                                Located in the heart of the city, Banjara Hills has evolved as one of the most lucrative
+                                commercial hot spots. Shloka is favourably located near ace hospitality brands like
+                                Hyatt & Taj.
+                            </p>
+                            <div class="flex flex-wrap gap-2 pt-4">
+                                <span
+                                    class="px-3 py-1 bg-gray-100 rounded text-xs font-bold uppercase tracking-wider text-gray-600">Hyatt</span>
+                                <span
+                                    class="px-3 py-1 bg-gray-100 rounded text-xs font-bold uppercase tracking-wider text-gray-600">Taj</span>
+                                <span
+                                    class="px-3 py-1 bg-gray-100 rounded text-xs font-bold uppercase tracking-wider text-gray-600">Armani</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+                        <div class="space-y-6 order-2 lg:order-1">
+                            <span class="text-black/40 text-xs tracking-[0.3em] font-bold uppercase">03 /
+                                Amenities</span>
+                            <h3 class="text-3xl md:text-4xl font-luxury leading-tight">Modern <br><span
+                                    class="italic text-gray-500">Utilities</span></h3>
+                            <p class="text-gray-600 leading-relaxed text-lg">
+                                A freehold property and an enviable address, Shloka offers avant-garde office space -
+                                spacious, luxurious and thoroughly modern - with the best of utilities.
+                            </p>
+                            <ul class="space-y-3 pt-2">
+                                <li class="flex items-center gap-3 text-gray-600"><span
+                                        class="w-1.5 h-1.5 bg-black rounded-full"></span> Modern-tech utilities</li>
+                                <li class="flex items-center gap-3 text-gray-600"><span
+                                        class="w-1.5 h-1.5 bg-black rounded-full"></span> Elite event spaces</li>
+                                <li class="flex items-center gap-3 text-gray-600"><span
+                                        class="w-1.5 h-1.5 bg-black rounded-full"></span> RG International Airport
+                                    Access</li>
+                            </ul>
+                        </div>
+                        <div
+                            class="relative order-1 lg:order-2 group overflow-hidden rounded-2xl aspect-[4/3] shadow-lg">
+                            <img src="https://cdn.prod.website-files.com/6943babac483cf456001ae48/6953b3da3cf70e57134ea792_sloka%20amenities.jpg"
+                                alt="Amenities"
+                                class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-1000">
+                        </div>
+                    </div>
+
+                    <div class="pt-12">
+                        <div class="flex items-end justify-between mb-8">
+                            <div>
+                                <span class="text-black/40 text-xs tracking-[0.3em] font-bold uppercase">Gallery</span>
+                                <h3 class="text-3xl md:text-4xl font-luxury">Shloka <span
+                                        class="italic text-gray-500">Visuals</span></h3>
+                            </div>
+                            <!-- Navigation handled by WebGL Internal Logic -->
+                        </div>
+
+                        <!-- WebGL Slider Container -->
+                        <div id="shloka-webgl-container"
+                            class="webgl-slider-container relative w-full h-screen overflow-hidden bg-black">
+                            <canvas class="webgl-canvas"></canvas>
+                            <button class="slider-nav-btn slider-prev-btn">←</button>
+                            <button class="slider-nav-btn slider-next-btn">→</button>
+                            <nav class="slides-navigation absolute bottom-8 left-1/2 -translate-x-1/2 flex gap-2 z-20">
+                            </nav>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- ============================================== -->
+        <!-- 3. PRAVAH PROJECT WRAPPER                      -->
+        <!-- ============================================== -->
+        <div class="project-wrapper">
+
+            <!-- Pravah Sticky Hero: z-[30] -->
+            <div class="project-hero-sticky bg-gray-900 z-[30]">
+                <img src="https://cdn.prod.website-files.com/6943babac483cf456001ae48/6953b6c15115df533524a2d1_pravh%20slide-1.jpg"
+                    alt="Pravah Hero" class="absolute inset-0 w-full h-full object-cover">
+                <div class="absolute inset-0 hero-overlay"></div>
+
+                <div class="absolute bottom-0 left-0 w-full p-8 sm:p-12 lg:p-20 z-10">
+                    <div class="max-w-7xl mx-auto">
+                        <span
+                            class="inline-block mb-4 px-4 py-1.5 rounded-full border border-white/20 text-[10px] md:text-xs tracking-[0.3em] font-bold uppercase bg-white/10 text-white backdrop-blur-md">
+                            Ongoing Project
+                        </span>
+                        <h2 class="text-6xl md:text-7xl lg:text-8xl font-luxury text-white mb-2">PRAVAH</h2>
+                        <div class="pl-2 md:pl-4 border-l-2 border-white/40">
+                            <p class="text-xl md:text-3xl text-white/80 italic font-luxury">Jubilee Hills, Hyderabad</p>
+                            <p class="text-3xl md:text-5xl font-luxury italic text-white mt-4">Understated Luxury</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pravah Scroll Content: z-[40] -->
+            <div class="project-content-scroll py-24 bg-[#F8F9FB] z-[40]">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-24">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+                        <div class="space-y-6 order-2 lg:order-1">
+                            <span class="text-black/40 text-xs tracking-[0.3em] font-bold uppercase">01 / The
+                                Address</span>
+                            <h3 class="text-3xl md:text-4xl font-luxury leading-tight">Crème de <br><span
+                                    class="italic text-gray-500">la Crème</span></h3>
+                            <p class="text-gray-600 leading-relaxed text-lg">
+                                A true address of understated luxury with a handful of privileged residents. Located in
+                                the coveted Jubilee Hills, Pravah represents the pinnacle of residential design for
+                                those who seek exclusivity.
+                            </p>
+                            <p class="text-gray-600 leading-relaxed text-lg">
+                                Pravah is designed for those who value privacy and elegance above all else. A sanctuary
+                                in the city's most prestigious neighborhood.
+                            </p>
+                        </div>
+                        <div
+                            class="relative order-1 lg:order-2 group overflow-hidden rounded-2xl aspect-[4/3] shadow-lg">
+                            <img src="https://cdn.prod.website-files.com/6943babac483cf456001ae48/6953b6c139e8bd8a11806d36_plocation.jpg"
+                                alt="Pravah Address"
+                                class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-1000">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+                        <div class="relative order-1 group overflow-hidden rounded-2xl aspect-[4/3] shadow-lg">
+                            <img src="https://cdn.prod.website-files.com/6943babac483cf456001ae48/6953b7407adeb06040c47150_pconnectivity.jpg"
+                                alt="Pravah Connectivity"
+                                class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-1000">
+                        </div>
+                        <div class="space-y-6 order-2">
+                            <span class="text-black/40 text-xs tracking-[0.3em] font-bold uppercase">02 /
+                                Connectivity</span>
+                            <h3 class="text-3xl md:text-4xl font-luxury leading-tight">Seamless <br><span
+                                    class="italic text-gray-500">Access</span></h3>
+                            <p class="text-gray-600 leading-relaxed text-lg">
+                                Strategically positioned with excellent connectivity to key hubs. Enjoy a peaceful
+                                retreat that is mere minutes away from the bustle of the business districts.
+                            </p>
+                            <div class="space-y-4 pt-4">
+                                <div class="flex items-center gap-4">
+                                    <div
+                                        class="w-12 h-12 rounded-full bg-white border border-gray-200 flex items-center justify-center text-sm font-bold">
+                                        01</div>
+                                    <span class="text-gray-600 font-medium">Madhapur & Banjara Hills</span>
+                                </div>
+                                <div class="flex items-center gap-4">
+                                    <div
+                                        class="w-12 h-12 rounded-full bg-white border border-gray-200 flex items-center justify-center text-sm font-bold">
+                                        02</div>
+                                    <span class="text-gray-600 font-medium">Financial District</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+                        <div class="space-y-6 order-2 lg:order-1">
+                            <span class="text-black/40 text-xs tracking-[0.3em] font-bold uppercase">03 /
+                                Amenities</span>
+                            <h3 class="text-3xl md:text-4xl font-luxury leading-tight">Bespoke <br><span
+                                    class="italic text-gray-500">Experience</span></h3>
+                            <p class="text-gray-600 leading-relaxed text-lg">
+                                Pravah offers a lifestyle defined by heritage value and unique experiences. Every inch
+                                of space is crafted to provide a sense of grandeur and comfort that is truly unmatched.
+                            </p>
+                            <ul class="grid grid-cols-2 gap-4 pt-2">
+                                <li class="bg-white p-4 rounded-xl border border-gray-100 text-center">
+                                    <span class="block text-2xl mb-1">✨</span>
+                                    <span
+                                        class="text-xs uppercase font-bold tracking-widest text-gray-500">Heritage</span>
+                                </li>
+                                <li class="bg-white p-4 rounded-xl border border-gray-100 text-center">
+                                    <span class="block text-2xl mb-1">🌿</span>
+                                    <span
+                                        class="text-xs uppercase font-bold tracking-widest text-gray-500">Nature</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div
+                            class="relative order-1 lg:order-2 group overflow-hidden rounded-2xl aspect-[4/3] shadow-lg">
+                            <img src="https://cdn.prod.website-files.com/6943babac483cf456001ae48/6953b6c0fb12cb9d20eb6517_pamenities%20(1).jpg"
+                                alt="Pravah Amenities"
+                                class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-1000">
+                        </div>
+                    </div>
+
+                    <div class="pt-12">
+                        <div class="flex items-end justify-between mb-8">
+                            <div>
+                                <span class="text-black/40 text-xs tracking-[0.3em] font-bold uppercase">Gallery</span>
+                                <h3 class="text-3xl md:text-4xl font-luxury">Pravah <span
+                                        class="italic text-gray-500">Visuals</span></h3>
+                            </div>
+                        </div>
+
+                        <!-- WebGL Slider Container -->
+                        <div id="pravah-webgl-container"
+                            class="webgl-slider-container relative w-full h-screen overflow-hidden bg-black">
+                            <canvas class="webgl-canvas"></canvas>
+                            <button class="slider-nav-btn slider-prev-btn">←</button>
+                            <button class="slider-nav-btn slider-next-btn">→</button>
+                            <nav class="slides-navigation absolute bottom-8 left-1/2 -translate-x-1/2 flex gap-2 z-20">
+                            </nav>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer (Z-50) -->
+        <footer class="relative z-[40] bg-[#111] text-white py-24 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-4xl mx-auto text-center space-y-12">
+                <div>
+                    <h2 class="text-4xl md:text-6xl font-luxury mb-4">Interested?</h2>
+                    <p class="text-white/60 text-lg tracking-wide">Register your interest in our premium properties.</p>
+                </div>
+
+                <div class="bg-white/5 backdrop-blur-sm p-8 md:p-12 rounded-3xl border border-white/10 text-left">
+                    <form class="space-y-6" onsubmit="event.preventDefault()">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="space-y-2">
+                                <label class="text-xs uppercase tracking-widest text-white/40">Name</label>
+                                <input type="text"
+                                    class="w-full bg-transparent border-b border-white/20 py-3 text-white placeholder-white/20 focus:border-white outline-none transition-colors"
+                                    placeholder="Enter your full name" />
+                            </div>
+                            <div class="space-y-2">
+                                <label class="text-xs uppercase tracking-widest text-white/40">Email</label>
+                                <input type="email"
+                                    class="w-full bg-transparent border-b border-white/20 py-3 text-white placeholder-white/20 focus:border-white outline-none transition-colors"
+                                    placeholder="hello@example.com" />
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-xs uppercase tracking-widest text-white/40">Phone</label>
+                            <div class="flex gap-4">
+                                <input type="text" value="+91"
+                                    class="w-16 bg-transparent border-b border-white/20 py-3 text-white focus:border-white outline-none text-center" />
+                                <input type="tel"
+                                    class="flex-1 bg-transparent border-b border-white/20 py-3 text-white placeholder-white/20 focus:border-white outline-none transition-colors"
+                                    placeholder="98765 43210" />
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-xs uppercase tracking-widest text-white/40">Project Interest</label>
+                            <select
+                                class="w-full bg-transparent border-b border-white/20 py-3 text-white/80 focus:border-white outline-none cursor-pointer [&>option]:text-black">
+                                <option>Shloka - Banjara Hills</option>
+                                <option>Pravah - Jubilee Hills</option>
+                                <option>General Inquiry</option>
+                            </select>
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-xs uppercase tracking-widest text-white/40">Message</label>
+                            <textarea rows="3"
+                                class="w-full bg-transparent border-b border-white/20 py-3 text-white placeholder-white/20 focus:border-white outline-none transition-colors resize-none"
+                                placeholder="How can we help you?"></textarea>
+                        </div>
+                        <div class="pt-6">
+                            <button
+                                class="w-full py-5 bg-white text-black font-bold rounded-xl hover:bg-gray-200 transition-all tracking-[0.2em] uppercase text-sm">Send
+                                Inquiry</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </footer>
+
+    </main>
+
+    <script>
+        // --- WebGL Slider Class ---
+        class WebGLSlider {
+            constructor(containerId, slides) {
+                this.container = document.getElementById(containerId);
+                this.slides = slides;
+
+                if (!this.container) return;
+
+                this.canvas = this.container.querySelector('.webgl-canvas');
+                this.nav = this.container.querySelector('.slides-navigation');
+                this.prevBtn = this.container.querySelector('.slider-prev-btn');
+                this.nextBtn = this.container.querySelector('.slider-next-btn');
+
+                // Config
+                this.config = {
+                    duration: 2.5,
+                    autoSpeed: 5000,
+                    interval: 50
+                };
+
+                // State
+                this.currentIndex = 0;
+                this.isTransitioning = false;
+                this.textures = [];
+                this.loaded = false;
+                this.timer = null;
+                this.progressInterval = null;
+                this.enabled = false;
+
+                this.init();
+            }
+
+            async init() {
+                // Setup Navigation
+                this.buildNav();
+
+                // Bind Buttons
+                if (this.prevBtn) {
+                    this.prevBtn.onclick = (e) => {
+                        e.stopPropagation();
+                        this.stopTimer();
+                        this.resetProgress(this.currentIndex);
+                        this.goto((this.currentIndex - 1 + this.slides.length) % this.slides.length);
+                    };
+                }
+
+                if (this.nextBtn) {
+                    this.nextBtn.onclick = (e) => {
+                        e.stopPropagation();
+                        this.stopTimer();
+                        this.resetProgress(this.currentIndex);
+                        this.goto((this.currentIndex + 1) % this.slides.length);
+                    };
+                }
+
+                // Three.js Setup
+                this.scene = new THREE.Scene();
+                this.camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+                this.renderer = new THREE.WebGLRenderer({ canvas: this.canvas, antialias: false, alpha: false });
+
+                const w = this.container.clientWidth; // Use container dim, not window
+                const h = this.container.clientHeight;
+
+                this.renderer.setSize(w, h);
+                this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+                const vertexShader = `varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`;
+                const fragmentShader = `
+                    uniform sampler2D uTexture1, uTexture2;
+                    uniform float uProgress;
+                    uniform vec2 uResolution, uTexture1Size, uTexture2Size;
+                    
+                    varying vec2 vUv;
+        
+                    vec2 getCoverUV(vec2 uv, vec2 textureSize) {
+                        vec2 s = uResolution / textureSize;
+                        float scale = max(s.x, s.y);
+                        vec2 scaledSize = textureSize * scale;
+                        vec2 offset = (uResolution - scaledSize) * 0.5;
+                        return (uv * uResolution - offset) / scaledSize;
+                    }
+                    
+                    vec4 glassEffect(vec2 uv, float progress) {
+                        float time = progress * 5.0;
+                        vec2 uv1 = getCoverUV(uv, uTexture1Size); 
+                        vec2 uv2 = getCoverUV(uv, uTexture2Size);
+                        
+                        float maxR = length(uResolution) * 0.85; 
+                        float br = progress * maxR;
+                        vec2 p = uv * uResolution; 
+                        vec2 c = uResolution * 0.5;
+                        float d = length(p - c); 
+                        float nd = d / max(br, 0.001);
+                        float param = smoothstep(br + 3.0, br - 3.0, d);
+                        
+                        vec4 img;
+                        if (param > 0.0) {
+                             float ro = 0.08 * pow(smoothstep(0.3, 1.0, nd), 1.5);
+                             vec2 dir = (d > 0.0) ? (p - c) / d : vec2(0.0);
+                             vec2 distUV = uv2 - dir * ro;
+                             distUV += vec2(sin(time + nd * 10.0), cos(time * 0.8 + nd * 8.0)) * 0.015 * nd * param;
+                             
+                             float ca = 0.02 * pow(smoothstep(0.3, 1.0, nd), 1.2);
+                             img = vec4(texture2D(uTexture2, distUV + dir * ca * 1.2).r, texture2D(uTexture2, distUV + dir * ca * 0.2).g, texture2D(uTexture2, distUV - dir * ca * 0.8).b, 1.0);
+                             
+                             float rim = smoothstep(0.95, 1.0, nd) * (1.0 - smoothstep(1.0, 1.01, nd));
+                             img.rgb += rim * 0.08;
+                        } else { 
+                            img = texture2D(uTexture2, uv2); 
+                        }
+                        
+                        vec4 oldImg = texture2D(uTexture1, uv1);
+                        if (progress > 0.95) img = mix(img, texture2D(uTexture2, uv2), (progress - 0.95) / 0.05);
+                        
+                        return mix(oldImg, img, param);
+                    }
+        
+                    void main() {
+                        gl_FragColor = glassEffect(vUv, uProgress);
+                    }
+                `;
+
+                this.material = new THREE.ShaderMaterial({
+                    uniforms: {
+                        uTexture1: { value: null }, uTexture2: { value: null }, uProgress: { value: 0 },
+                        uResolution: { value: new THREE.Vector2(w, h) },
+                        uTexture1Size: { value: new THREE.Vector2(1, 1) }, uTexture2Size: { value: new THREE.Vector2(1, 1) }
+                    },
+                    vertexShader, fragmentShader
+                });
+
+                this.scene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), this.material));
+
+                // Load Textures
+                try {
+                    for (const s of this.slides) {
+                        const t = await this.loadTexture(s);
+                        this.textures.push(t);
+                    }
+                } catch (e) { console.error("Texture Load Error", e); }
+
+                if (this.textures.length >= 2) {
+                    this.material.uniforms.uTexture1.value = this.textures[0];
+                    this.material.uniforms.uTexture2.value = this.textures[1];
+                    this.material.uniforms.uTexture1Size.value = this.textures[0].userData.size;
+                    this.material.uniforms.uTexture2Size.value = this.textures[1].userData.size;
+                    this.loaded = true;
+                    this.enabled = true;
+                    this.startTimer(500);
+                }
+
+                // Render Loop
+                this.animate();
+
+                // Resize Observer
+                new ResizeObserver(() => this.resize()).observe(this.container);
+                document.addEventListener("visibilitychange", () => document.hidden ? this.stopTimer() : (!this.isTransitioning && this.safeStartTimer()));
+            }
+
+            loadTexture(src) {
+                return new Promise((res, rej) => {
+                    new THREE.TextureLoader().load(src, t => {
+                        t.minFilter = THREE.LinearFilter;
+                        t.magFilter = THREE.LinearFilter;
+                        t.userData = { size: new THREE.Vector2(t.image.width, t.image.height) };
+                        res(t);
+                    }, undefined, rej);
+                });
+            }
+
+            buildNav() {
+                this.nav.innerHTML = "";
+                this.slides.forEach((_, i) => {
+                    const el = document.createElement("div");
+                    el.className = "slide-nav-item w-12 h-1";
+                    el.innerHTML = '<div class="slide-progress-fill"></div>';
+                    el.onclick = (e) => {
+                        e.stopPropagation();
+                        if (!this.isTransitioning && i !== this.currentIndex) {
+                            this.stopTimer();
+                            this.resetProgress(this.currentIndex);
+                            this.goto(i);
+                        }
+                    };
+                    this.nav.appendChild(el);
+                });
+                this.updateNav(0);
+            }
+
+            updateNav(idx) {
+                // optional styling
+            }
+
+            updateProgress(idx, val) {
+                const item = this.nav.children[idx];
+                if (item) {
+                    const f = item.querySelector('.slide-progress-fill');
+                    if (f) { f.style.width = val + '%'; f.style.opacity = 1; }
+                }
+            }
+
+            resetProgress(idx) {
+                const item = this.nav.children[idx];
+                if (item) {
+                    const f = item.querySelector('.slide-progress-fill');
+                    if (f) { f.style.transition = 'width 0.2s'; f.style.width = '0%'; f.style.opacity = 0; }
+                }
+            }
+
+            startTimer(d = 0) {
+                if (!this.loaded || !this.enabled) return;
+                this.stopTimer();
+
+                const run = () => {
+                    let p = 0;
+                    const inc = (100 / this.config.autoSpeed) * this.config.interval;
+                    this.progressInterval = setInterval(() => {
+                        if (!this.enabled) { this.stopTimer(); return; }
+                        p += inc;
+                        this.updateProgress(this.currentIndex, p);
+                        if (p >= 100) {
+                            clearInterval(this.progressInterval);
+                            this.resetProgress(this.currentIndex);
+                            if (!this.isTransitioning) this.goto((this.currentIndex + 1) % this.slides.length);
+                        }
+                    }, this.config.interval);
+                };
+
+                if (d > 0) this.timer = setTimeout(run, d); else run();
+            }
+
+            stopTimer() {
+                clearInterval(this.progressInterval);
+                clearTimeout(this.timer);
+            }
+
+            safeStartTimer() {
+                this.startTimer(0);
+            }
+
+            goto(idx) {
+                if (this.isTransitioning || idx === this.currentIndex) return;
+                this.stopTimer();
+                this.resetProgress(this.currentIndex); // Ensure old progress is cleared
+
+                const curT = this.textures[this.currentIndex];
+                const tarT = this.textures[idx];
+
+                this.isTransitioning = true;
+                this.material.uniforms.uTexture1.value = curT;
+                this.material.uniforms.uTexture2.value = tarT;
+                this.material.uniforms.uTexture1Size.value = curT.userData.size;
+                this.material.uniforms.uTexture2Size.value = tarT.userData.size;
+                this.material.uniforms.uProgress.value = 0;
+
+                this.currentIndex = idx;
+
+                gsap.to(this.material.uniforms.uProgress, {
+                    value: 1,
+                    duration: this.config.duration,
+                    ease: "power2.inOut",
+                    onComplete: () => {
+                        this.material.uniforms.uProgress.value = 0;
+                        this.material.uniforms.uTexture1.value = tarT;
+                        this.material.uniforms.uTexture1Size.value = tarT.userData.size;
+                        this.isTransitioning = false;
+                        this.startTimer(100);
+                    }
+                });
+            }
+
+            resize() {
+                const w = this.container.clientWidth;
+                const h = this.container.clientHeight;
+                this.renderer.setSize(w, h);
+                this.material.uniforms.uResolution.value.set(w, h);
+            }
+
+            animate() {
+                requestAnimationFrame(() => this.animate());
+                this.renderer.render(this.scene, this.camera);
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Shloka Slider Integration
+            const shlokaImgs = [
+                "https://cdn.prod.website-files.com/6943babac483cf456001ae48/6953b3da604ebea009dcb863_sloka1.jpg",
+                "https://cdn.prod.website-files.com/6943babac483cf456001ae48/6953b3da18ac108f66f6e5f9_sloka%202.jpg",
+                "https://cdn.prod.website-files.com/6943babac483cf456001ae48/6953b3dad27a73f155df8491_sloka%203.jpg",
+                "https://cdn.prod.website-files.com/6943babac483cf456001ae48/6953b3da7535721609e175f9_sloka%204.jpg"
+            ];
+            new WebGLSlider('shloka-webgl-container', shlokaImgs);
+
+            // Pravah Slider Integration
+            const pravahImgs = [
+                "https://cdn.prod.website-files.com/6943babac483cf456001ae48/6953b6c173b0708bd98b7fd2_pravh1.jpg",
+                "https://cdn.prod.website-files.com/6943babac483cf456001ae48/6953b6c102e4e96e33fca7d2_pravh2.jpg",
+                "https://cdn.prod.website-files.com/6943babac483cf456001ae48/6953b6c1f7f4bb60be3596a2_pravh3.jpg",
+                "https://cdn.prod.website-files.com/6943babac483cf456001ae48/6953b6c139e246bb9aed1ead_pravh4.jpg",
+                "https://cdn.prod.website-files.com/6943babac483cf456001ae48/6953b6c1dacfe8969b28e22e_pravh5.jpg"
+            ];
+            new WebGLSlider('pravah-webgl-container', pravahImgs);
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+    <title>Abhisarga - Design</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:wght@200..800&display=swap"
+        rel="stylesheet">
+    <style>
+        .font-luxury {
+            font-family: 'Playfair Display', serif;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        /* Custom Scrollbar */
+        .hide-scroll::-webkit-scrollbar {
+            display: none;
+        }
+
+        .hide-scroll {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.8s ease-out forwards;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .delay-100 {
+            animation-delay: 100ms;
+        }
+
+        .delay-200 {
+            animation-delay: 200ms;
+        }
+
+        .delay-300 {
+            animation-delay: 300ms;
+        }
+    </style>
+</head>
+
+<body class="bg-[#F4F7FA] text-[#1A1A1A] antialiased">
+
+    <!-- HERO SECTION -->
+    <header class="relative min-h-[90vh] flex items-center justify-center overflow-hidden">
+        <!-- Background Image -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&q=80&w=2574"
+                class="w-full h-full object-cover brightness-[0.7]" alt="Luxury Interior Hero">
+        </div>
+
+        <!-- Content -->
+        <div class="relative z-10 text-center text-white px-4 max-w-5xl mx-auto space-y-8 fade-in-up">
+            <p class="text-xs md:text-sm tracking-[0.4em] font-bold uppercase text-white/80">Sophisticated •
+                Contemporary • Timeless</p>
+            <h1 class="text-6xl md:text-8xl lg:text-9xl font-luxury leading-none">DESIGN</h1>
+            <div class="w-16 h-1 bg-white/30 mx-auto"></div>
+            <p class="text-xl md:text-4xl font-luxury italic max-w-3xl mx-auto leading-relaxed text-white/90">
+                "Thoughtfully-designed, powerful interiors change lives."
+            </p>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce text-white/50">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3">
+                </path>
+            </svg>
+        </div>
+    </header>
+
+    <!-- PHILOSOPHY / INTRO -->
+    <section class="py-24 bg-white px-6 md:px-12 lg:px-20">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            <div class="space-y-8">
+                <span class="text-black/40 text-xs tracking-[0.3em] font-bold uppercase">The Philosophy</span>
+                <h2 class="text-4xl md:text-6xl font-luxury leading-tight text-[#1A1A1A]">
+                    Integrates creativity, <br> <span class="italic text-gray-500">passion & expertise</span>
+                </h2>
+                <div class="space-y-6 text-gray-600 text-lg leading-relaxed">
+                    <p>
+                        Abhisarga Designs integrates creativity, passion, research and expertise to design a complete
+                        ecosystem of all that is fine and grand. We are a unique expression of individualism; not boxed
+                        in any one definition of style, not compartmentalised into seasonal trends.
+                    </p>
+                    <p>
+                        We are committed to achieving design solutions that enrich and empower individuals, teams, and
+                        communities through never losing focus of the human experience of space.
+                    </p>
+                </div>
+            </div>
+            <div class="relative aspect-[3/4] lg:aspect-square">
+                <div class="absolute inset-0 bg-gray-100 rounded-3xl transform rotate-3"></div>
+                <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&q=80&w=800"
+                    class="relative w-full h-full object-cover rounded-3xl shadow-2xl transform -rotate-3 transition-transform hover:rotate-0 duration-700"
+                    alt="Design Philosophy">
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTENT SHOWCASE (CATEGORIES) -->
+    <section class="py-24 bg-[#F4F7FA] px-4 md:px-8">
+        <div class="max-w-7xl mx-auto space-y-16">
+            <div class="text-center space-y-4">
+                <span class="text-black/40 text-xs tracking-[0.3em] font-bold uppercase">Our Expertise</span>
+                <h2 class="text-4xl md:text-5xl font-luxury">A Complete <span
+                        class="italic text-gray-500">Ecosystem</span></h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+
+                <!-- Card 1 -->
+                <div class="group relative aspect-square overflow-hidden rounded-2xl bg-white shadow-lg cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&q=80&w=600"
+                        class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                        alt="Interiors">
+                    <div
+                        class="absolute inset-0 bg-black/40 transition-opacity duration-500 group-hover:bg-black/20 flex items-center justify-center">
+                        <span
+                            class="text-white font-luxury text-2xl tracking-widest uppercase border-b border-transparent group-hover:border-white pb-1 transition-all">Interiors</span>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="group relative aspect-square overflow-hidden rounded-2xl bg-white shadow-lg cursor-pointer">
+                    <img src="https://cdn.prod.website-files.com/6943babac483cf456001ae48/6954c49cf3ccd867acafe52a_szzqqt-tqqzzs.jpeg"
+                        class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                        alt="Lifestyle">
+                    <div
+                        class="absolute inset-0 bg-black/40 transition-opacity duration-500 group-hover:bg-black/20 flex items-center justify-center">
+                        <span
+                            class="text-white font-luxury text-2xl tracking-widest uppercase border-b border-transparent group-hover:border-white pb-1 transition-all">Lifestyle</span>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="group relative aspect-square overflow-hidden rounded-2xl bg-white shadow-lg cursor-pointer">
+                    <img src="https://cdn.prod.website-files.com/6943babac483cf456001ae48/6954c40cf036ef90a561fec2_uvbgqr-bxtzwv.jpeg"
+                        class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                        alt="Lighting">
+                    <div
+                        class="absolute inset-0 bg-black/40 transition-opacity duration-500 group-hover:bg-black/20 flex items-center justify-center">
+                        <span
+                            class="text-white font-luxury text-2xl tracking-widest uppercase border-b border-transparent group-hover:border-white pb-1 transition-all">Lighting</span>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="group relative aspect-square overflow-hidden rounded-2xl bg-white shadow-lg cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&q=80&w=600"
+                        class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                        alt="Art">
+                    <div
+                        class="absolute inset-0 bg-black/40 transition-opacity duration-500 group-hover:bg-black/20 flex items-center justify-center">
+                        <span
+                            class="text-white font-luxury text-2xl tracking-widest uppercase border-b border-transparent group-hover:border-white pb-1 transition-all">Art</span>
+                    </div>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="group relative aspect-square overflow-hidden rounded-2xl bg-white shadow-lg cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&q=80&w=600"
+                        class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                        alt="Furniture">
+                    <div
+                        class="absolute inset-0 bg-black/40 transition-opacity duration-500 group-hover:bg-black/20 flex items-center justify-center">
+                        <span
+                            class="text-white font-luxury text-2xl tracking-widest uppercase border-b border-transparent group-hover:border-white pb-1 transition-all">Furniture</span>
+                    </div>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="group relative aspect-square overflow-hidden rounded-2xl bg-white shadow-lg cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&q=80&w=600"
+                        class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                        alt="Furnishings">
+                    <div
+                        class="absolute inset-0 bg-black/40 transition-opacity duration-500 group-hover:bg-black/20 flex items-center justify-center">
+                        <span
+                            class="text-white font-luxury text-2xl tracking-widest uppercase border-b border-transparent group-hover:border-white pb-1 transition-all">Furnishings</span>
+                    </div>
+                </div>
+                <!-- Card 7 -->
+              <div class="group relative aspect-square overflow-hidden rounded-2xl bg-white shadow-lg cursor-pointer">
+  <img
+    src="https://images.unsplash.com/photo-1616137466211-f939a420be84?auto=format&fit=crop&q=80&w=600"
+    class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+    alt="Living Accessories"
+  />
+
+  <div
+    class="absolute inset-0 bg-black/40 transition-opacity duration-500 
+           group-hover:bg-black/20 flex items-center justify-center"
+  >
+    <span
+      class="text-white font-luxury text-2xl tracking-widest uppercase
+             text-center max-w-[80%]
+             border-b border-transparent group-hover:border-white
+             pb-1 transition-all"
+    >
+      Living Accessories
+    </span>
+  </div>
+</div>
+
+
+            </div>
+        </div>
+    </section>
+
+    <!-- QUOTE / TRANSITION -->
+    <section class="py-24 bg-white px-6">
+        <div class="max-w-5xl mx-auto text-center space-y-8">
+            <svg class="w-12 h-12 text-gray-300 mx-auto" fill="currentColor" viewBox="0 0 24 24">
+                <path
+                    d="M14.017 21L14.017 18C14.017 16.896 14.321 15.936 14.929 15.122C15.512 14.331 16.324 13.939 17.365 13.939L17.365 10.999C15.485 11.272 14.288 12.35 13.774 14.234C13.259 16.118 13.003 18.374 13.003 21L14.017 21ZM5.01199 21L5.01199 18C5.01199 16.896 5.316 15.936 5.92399 15.122C6.507 14.331 7.319 13.939 8.35999 13.939L8.35999 10.999C6.47999 11.272 5.283 12.35 4.769 14.234C4.25401 16.118 3.998 18.374 3.998 21L5.01199 21Z">
+                </path>
+            </svg>
+            <p class="text-2xl md:text-4xl font-luxury italic text-[#1A1A1A] leading-relaxed">
+                Specific to the gene of the place and that of who it'll serve, Abhisarga crafts bespoke pockets that
+                seamlessly flow into larger iconic canvasses.
+            </p>
+        </div>
+    </section>
+
+    <!-- GALLERY SECTION -->
+    <section class="py-24 bg-[#111] text-white overflow-hidden">
+        <div class="max-w-full px-4 md:px-8 space-y-12">
+            <div class="flex items-end justify-between max-w-7xl mx-auto">
+                <div>
+                    <span class="text-white/40 text-xs tracking-[0.3em] font-bold uppercase">Portfolio</span>
+                    <h2 class="text-4xl md:text-6xl font-luxury mt-2">Design <span
+                            class="italic text-gray-500">Gallery</span></h2>
+                </div>
+                <div class="flex gap-4">
+                    <button
+                        class="prev-slide p-3 rounded-full border border-white/20 hover:bg-white hover:text-black transition-all">←</button>
+                    <button
+                        class="next-slide p-3 rounded-full border border-white/20 hover:bg-white hover:text-black transition-all">→</button>
+                </div>
+            </div>
+
+            <div class="relative">
+                <div class="flex gap-6 overflow-x-auto hide-scroll pb-12 px-4 md:px-20 snap-x snap-mandatory"
+                    id="gallery-scroller">
+                    <!-- Gallery Card 1 -->
+                    <div
+                        class="min-w-[300px] md:min-w-[400px] aspect-[3/4] rounded-2xl overflow-hidden relative group snap-center border border-white/10 shadow-2xl bg-[#1A1A1A]">
+                        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&q=80&w=800"
+                            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-80 group-hover:opacity-100"
+                            alt="Gallery 1">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent opacity-100 transition-opacity duration-500">
+                            <div
+                                class="absolute bottom-0 left-0 p-8 transform translate-y-2 group-hover:translate-y-0 transition-transform duration-500">
+                                <p class="text-[10px] tracking-[0.2em] uppercase text-white/60 mb-2">Residence</p>
+                                <h3 class="text-2xl font-luxury text-white">Modern Living</h3>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Gallery Card 2 -->
+                    <div
+                        class="min-w-[300px] md:min-w-[400px] aspect-[3/4] rounded-2xl overflow-hidden relative group snap-center border border-white/10 shadow-2xl bg-[#1A1A1A]">
+                        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=800"
+                            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-80 group-hover:opacity-100"
+                            alt="Gallery 2">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent opacity-100 transition-opacity duration-500">
+                            <div
+                                class="absolute bottom-0 left-0 p-8 transform translate-y-2 group-hover:translate-y-0 transition-transform duration-500">
+                                <p class="text-[10px] tracking-[0.2em] uppercase text-white/60 mb-2">Architecture</p>
+                                <h3 class="text-2xl font-luxury text-white">Open Spaces</h3>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Gallery Card 3 -->
+                    <div
+                        class="min-w-[300px] md:min-w-[400px] aspect-[3/4] rounded-2xl overflow-hidden relative group snap-center border border-white/10 shadow-2xl bg-[#1A1A1A]">
+                        <img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&q=80&w=800"
+                            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-80 group-hover:opacity-100"
+                            alt="Gallery 3">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent opacity-100 transition-opacity duration-500">
+                            <div
+                                class="absolute bottom-0 left-0 p-8 transform translate-y-2 group-hover:translate-y-0 transition-transform duration-500">
+                                <p class="text-[10px] tracking-[0.2em] uppercase text-white/60 mb-2">Interior</p>
+                                <h3 class="text-2xl font-luxury text-white">Luxe details</h3>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Gallery Card 4 -->
+                    <div
+                        class="min-w-[300px] md:min-w-[400px] aspect-[3/4] rounded-2xl overflow-hidden relative group snap-center border border-white/10 shadow-2xl bg-[#1A1A1A]">
+                        <img src="https://images.unsplash.com/photo-1600210492493-0946911123ea?auto=format&fit=crop&q=80&w=800"
+                            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-80 group-hover:opacity-100"
+                            alt="Gallery 4">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent opacity-100 transition-opacity duration-500">
+                            <div
+                                class="absolute bottom-0 left-0 p-8 transform translate-y-2 group-hover:translate-y-0 transition-transform duration-500">
+                                <p class="text-[10px] tracking-[0.2em] uppercase text-white/60 mb-2">Decor</p>
+                                <h3 class="text-2xl font-luxury text-white">Artistic Touch</h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+ 
+
+    <script>
+        document.querySelector('.next-slide').addEventListener('click', () => {
+            document.getElementById('gallery-scroller').scrollBy({ left: 425, behavior: 'smooth' });
+        });
+        document.querySelector('.prev-slide').addEventListener('click', () => {
+            document.getElementById('gallery-scroller').scrollBy({ left: -425, behavior: 'smooth' });
+        });
+    </script>
+
+</body>
+
+</html>

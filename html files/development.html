@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abhisarga - Development</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Dependencies -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:wght@200..800&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* UNIVERSAL RESET & STICKY SUPPORT */
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: auto !important;
+            min-height: 100vh;
+            overflow-x: clip !important;
+            overflow-y: visible !important;
+            scroll-behavior: smooth;
+        }
+
+        /* Typography */
+        .font-luxury {
+            font-family: 'Playfair Display', serif;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        /* Custom Scrollbar */
+        .hide-scroll::-webkit-scrollbar {
+            display: none;
+        }
+
+        .hide-scroll {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Sticky Hero */
+        .sticky-page-hero {
+            position: -webkit-sticky !important;
+            position: sticky !important;
+            top: 0;
+            height: 100vh;
+            width: 100%;
+            z-index: 0;
+            will-change: transform;
+        }
+
+        .scrolling-content {
+            position: relative;
+            z-index: 10;
+            background: transparent;
+            /* Wrapper is transparent, children have bg */
+        }
+
+        .hero-overlay {
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0.2) 40%, rgba(0, 0, 0, 0) 100%);
+        }
+
+        /* WebGL Slider Styles */
+        .webgl-slider-container canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            outline: none;
+        }
+
+        .slider-nav-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 4rem;
+            height: 4rem;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 20;
+            backdrop-filter: blur(8px);
+            transition: all 0.3s;
+            font-size: 1.5rem;
+        }
+
+        .slider-nav-btn:hover {
+            background: rgba(255, 255, 255, 1);
+            color: black;
+            border-color: white;
+        }
+
+        .slider-prev-btn {
+            left: 2rem;
+        }
+
+        .slider-next-btn {
+            right: 2rem;
+        }
+
+        .slide-nav-item {
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            border-radius: 999px;
+            background-color: rgba(255, 255, 255, 0.2);
+            transition: background-color 0.3s;
+        }
+
+        .slide-nav-item:hover {
+            background-color: rgba(255, 255, 255, 0.4);
+        }
+
+        .slide-progress-fill {
+            position: absolute;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            width: 0%;
+            background-color: #fff;
+            opacity: 0;
+        }
+
+        /* Animation Classes */
+        .fade-in-up {
+            animation: fadeInUp 0.8s ease-out forwards;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .delay-100 {
+            animation-delay: 100ms;
+        }
+    </style>
+</head>
+
+<body class="bg-[#F4F7FA] text-[#1A1A1A] antialiased">
+    <main class="w-full relative overflow-x-clip">
+
+        <!-- STICKY PAGE HERO -->
+        <section class="sticky-page-hero bg-black">
+            <img src="https://cdn.prod.website-files.com/6943babac483cf456001ae48/6954bf86833d4e5d7f27a40a_the%20hub%20hero.jpg"
+                alt="Development Hero" class="absolute inset-0 w-full h-full object-cover opacity-70">
+            <div class="absolute inset-0 hero-overlay"></div>
+
+            <div class="absolute bottom-0 left-0 w-full p-6 sm:p-12 lg:p-20 z-10">
+                <div class="max-w-7xl mx-auto">
+                    <h1
+                        class="text-5xl sm:text-7xl lg:text-8xl xl:text-[10rem] font-luxury mb-4 text-white leading-none select-none fade-in-up">
+                        DEVELOPMENT
+                    </h1>
+                    <div class="pl-2 md:pl-4 border-l-2 border-white/40 fade-in-up delay-100">
+                        <p
+                            class="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-luxury italic leading-tight mb-2 text-white">
+                            Shaping Future Skylines.
+                        </p>
+                        <p class="text-[10px] md:text-sm tracking-[0.3em] font-bold uppercase text-white/70">
+                            Innovative Spaces
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SCROLLING CONTENT -->
+        <div class="scrolling-content">
+
+            <!-- THE HUB PROJECT SECTION -->
+            <section class="py-20 bg-white shadow-[0_-20px_40px_rgba(0,0,0,0.05)] relative z-10">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-24">
+
+                    <!-- The Hub Header -->
+                    <div class="text-center space-y-4 max-w-4xl mx-auto">
+                        <span
+                            class="px-4 py-1.5 rounded-full border border-black/10 text-[10px] md:text-xs tracking-[0.3em] font-bold uppercase bg-[#F4F7FA]">Ongoing</span>
+                        <h2 class="text-4xl md:text-7xl lg:text-8xl font-luxury text-[#1A1A1A]">THE HUB</h2>
+                        <p class="text-base md:text-xl text-[#4A4F55] italic font-luxury">Madhapur, Hyderabad</p>
+                    </div>
+
+                    <!-- The Hub Static Hero -->
+                    <div
+                        class="w-full aspect-[4/3] md:aspect-[21/9] overflow-hidden rounded-3xl relative group shadow-2xl">
+                        <div
+                            class="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-all duration-700 z-10">
+                        </div>
+                        <img src="https://cdn.prod.website-files.com/6943babac483cf456001ae48/6954bf86833d4e5d7f27a40a_the%20hub%20hero.jpg"
+                            alt="The Hub Hero"
+                            class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-1000">
+                        <div class="absolute bottom-0 left-0 p-6 md:p-12 text-white z-20">
+                            <p class="font-luxury italic text-2xl md:text-5xl">Re-Inventing Luxurious Spaces</p>
+                        </div>
+                    </div>
+
+                    <!-- Content Block 1: Location -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+                        <div class="space-y-6 order-2 lg:order-1">
+                            <span class="text-black/40 text-xs tracking-[0.3em] font-bold uppercase">01 /
+                                Location</span>
+                            <h3 class="text-3xl md:text-4xl font-luxury leading-tight">Coveted <br><span
+                                    class="italic text-gray-500">Address</span></h3>
+                            <p class="text-gray-600 leading-relaxed text-lg">
+                                With ‘The Hub’, Abhisarga invites you to experience the most coveted address in
+                                Hyderabad! Till a couple of decades back, Madhapur, the base of Cyberabad, was a small
+                                hamlet.
+                            </p>
+                            <p class="text-gray-600 leading-relaxed text-lg">
+                                Unrecognizable now in its current avatar, Madhapur, with its swanky skyline and busy
+                                roads, is home to the ‘who’s who’ of the global IT scene.
+                            </p>
+                        </div>
+                        <div
+                            class="relative order-1 lg:order-2 group overflow-hidden rounded-2xl aspect-[4/3] shadow-lg">
+                            <img src="https://cdn.prod.website-files.com/6943babac483cf456001ae48/6954bf8557af7f49680c49d6_hlocation.jpg"
+                                alt="Location"
+                                class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-1000">
+                        </div>
+                    </div>
+
+                    <!-- Content Block 2: Neighbourhood -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+                        <div class="relative order-1 group overflow-hidden rounded-2xl aspect-[4/3] shadow-lg">
+                            <img src="https://cdn.prod.website-files.com/6943babac483cf456001ae48/6954bf858d2299a1b03023ac_hneighbourhood.jpg"
+                                alt="Neighbourhood"
+                                class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-1000">
+                        </div>
+                        <div class="space-y-6 order-2">
+                            <span class="text-black/40 text-xs tracking-[0.3em] font-bold uppercase">02 /
+                                Neighbourhood</span>
+                            <h3 class="text-3xl md:text-4xl font-luxury leading-tight">Global <br><span
+                                    class="italic text-gray-500">Tech Giants</span></h3>
+                            <p class="text-gray-600 leading-relaxed text-lg">
+                                With global business majors like Accenture, Westin, Oracle, Deloitte, AT&T, Infosys,
+                                Google and Wipro as some of its giant-statured neighbors, ‘The Hub’ promises to be "the
+                                place" to work in Madhapur.
+                            </p>
+                            <div class="flex flex-wrap gap-2 pt-4">
+                                <span
+                                    class="px-3 py-1 bg-gray-100 rounded text-xs font-bold uppercase tracking-wider text-gray-600">Google</span>
+                                <span
+                                    class="px-3 py-1 bg-gray-100 rounded text-xs font-bold uppercase tracking-wider text-gray-600">Amazon</span>
+                                <span
+                                    class="px-3 py-1 bg-gray-100 rounded text-xs font-bold uppercase tracking-wider text-gray-600">Microsoft</span>
+                                <span
+                                    class="px-3 py-1 bg-gray-100 rounded text-xs font-bold uppercase tracking-wider text-gray-600">Uber</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Content Block 3: Connectivity & Amenities -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+                        <div class="space-y-6 order-2 lg:order-1">
+                            <span class="text-black/40 text-xs tracking-[0.3em] font-bold uppercase">03 / Amenities &
+                                Access</span>
+                            <h3 class="text-3xl md:text-4xl font-luxury leading-tight">Nucleus of <br><span
+                                    class="italic text-gray-500">Growth</span></h3>
+                            <p class="text-gray-600 leading-relaxed text-lg">
+                                At the very nucleus of Hyderabad’s skyrocketing stature as the India’s "Cyber Capital",
+                                ‘The Hub’ is located in the heart of Hyderabad’s commercial hotspot.
+                            </p>
+                            <div class="grid grid-cols-2 gap-6 pt-4">
+                                <div>
+                                    <h4
+                                        class="text-xs font-bold uppercase tracking-widest border-b border-black/10 pb-2 mb-2">
+                                        Connectivity</h4>
+                                    <ul class="space-y-2 text-sm text-gray-600">
+                                        <li class="flex items-center gap-2"><span
+                                                class="w-1.5 h-1.5 bg-black rounded-full"></span> Gachibowli</li>
+                                        <li class="flex items-center gap-2"><span
+                                                class="w-1.5 h-1.5 bg-black rounded-full"></span> Financial District
+                                        </li>
+                                        <li class="flex items-center gap-2"><span
+                                                class="w-1.5 h-1.5 bg-black rounded-full"></span> RG Airport</li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h4
+                                        class="text-xs font-bold uppercase tracking-widest border-b border-black/10 pb-2 mb-2">
+                                        Premium Specs</h4>
+                                    <ul class="space-y-2 text-sm text-gray-600">
+                                        <li class="flex items-center gap-2"><span
+                                                class="w-1.5 h-1.5 bg-black rounded-full"></span> Grade A Space</li>
+                                        <li class="flex items-center gap-2"><span
+                                                class="w-1.5 h-1.5 bg-black rounded-full"></span> World Class Service
+                                        </li>
+                                        <li class="flex items-center gap-2"><span
+                                                class="w-1.5 h-1.5 bg-black rounded-full"></span> Strong Retail Core
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div
+                            class="relative order-1 lg:order-2 group overflow-hidden rounded-2xl aspect-[4/3] shadow-lg">
+                            <img src="https://cdn.prod.website-files.com/6943babac483cf456001ae48/6954bf85cf9462b408cf26e2_Hamenities%20(1).jpg"
+                                alt="Amenities"
+                                class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-1000">
+                        </div>
+                    </div>
+
+                    <!-- THE HUB GALLERY (WEBGL) -->
+                    <div class="pt-12">
+                        <div class="flex items-end justify-between mb-8">
+                            <div>
+                                <span class="text-black/40 text-xs tracking-[0.3em] font-bold uppercase">Gallery</span>
+                                <h3 class="text-3xl md:text-4xl font-luxury">The Hub <span
+                                        class="italic text-gray-500">Perspective</span></h3>
+                            </div>
+                        </div>
+
+                        <!-- WebGL Slider Container -->
+                        <div id="hub-webgl-container"
+                            class="webgl-slider-container relative w-full h-screen overflow-hidden bg-black rounded-3xl">
+                            <canvas class="webgl-canvas"></canvas>
+                            <button class="slider-nav-btn slider-prev-btn">←</button>
+                            <button class="slider-nav-btn slider-next-btn">→</button>
+                            <nav class="slides-navigation absolute bottom-8 left-1/2 -translate-x-1/2 flex gap-2 z-20">
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FOOTER & FORM -->
+            <footer class="bg-[#111] text-white py-24 px-4 sm:px-6 lg:px-8 relative z-50">
+                <div class="max-w-4xl mx-auto text-center space-y-12">
+                    <div>
+                        <h2 class="text-4xl md:text-6xl font-luxury mb-4">Interested?</h2>
+                        <p class="text-white/60 text-lg tracking-wide">Register your interest for our premium
+                            properties.</p>
+                    </div>
+
+                    <div class="bg-white/5 backdrop-blur-sm p-8 md:p-12 rounded-3xl border border-white/10 text-left">
+                        <form class="space-y-6" onsubmit="event.preventDefault()">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div class="space-y-2">
+                                    <label class="text-xs uppercase tracking-widest text-white/40">Name</label>
+                                    <input type="text"
+                                        class="w-full bg-transparent border-b border-white/20 py-3 text-white placeholder-white/20 focus:border-white outline-none transition-colors"
+                                        placeholder="Enter your full name" />
+                                </div>
+                                <div class="space-y-2">
+                                    <label class="text-xs uppercase tracking-widest text-white/40">Email</label>
+                                    <input type="email"
+                                        class="w-full bg-transparent border-b border-white/20 py-3 text-white placeholder-white/20 focus:border-white outline-none transition-colors"
+                                        placeholder="hello@example.com" />
+                                </div>
+                            </div>
+                            <div class="space-y-2">
+                                <label class="text-xs uppercase tracking-widest text-white/40">Phone</label>
+                                <div class="flex gap-4">
+                                    <input type="text" value="+91"
+                                        class="w-16 bg-transparent border-b border-white/20 py-3 text-white focus:border-white outline-none text-center" />
+                                    <input type="tel"
+                                        class="flex-1 bg-transparent border-b border-white/20 py-3 text-white placeholder-white/20 focus:border-white outline-none transition-colors"
+                                        placeholder="98765 43210" />
+                                </div>
+                            </div>
+                            <div class="space-y-2">
+                                <label class="text-xs uppercase tracking-widest text-white/40">Project Interest</label>
+                                <select
+                                    class="w-full bg-transparent border-b border-white/20 py-3 text-white/80 focus:border-white outline-none cursor-pointer [&>option]:text-black">
+                                    <option>The Hub - Madhapur</option>
+                                    <option>Bodhi - Hyderabad</option>
+                                    <option>General Inquiry</option>
+                                </select>
+                            </div>
+                            <div class="space-y-2">
+                                <label class="text-xs uppercase tracking-widest text-white/40">Message</label>
+                                <textarea rows="3"
+                                    class="w-full bg-transparent border-b border-white/20 py-3 text-white placeholder-white/20 focus:border-white outline-none transition-colors resize-none"
+                                    placeholder="How can we help you?"></textarea>
+                            </div>
+                            <div class="pt-6">
+                                <button
+                                    class="w-full py-5 bg-white text-black font-bold rounded-xl hover:bg-gray-200 transition-all tracking-[0.2em] uppercase text-sm">Send
+                                    Inquiry</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </footer>
+        </div>
+    </main>
+
+    <script>
+        lucide.createIcons();
+
+        // --- WebGL Slider Class (Ported) ---
+        class WebGLSlider {
+            constructor(containerId, slides) {
+                this.container = document.getElementById(containerId);
+                this.slides = slides;
+
+                if (!this.container) return;
+
+                this.canvas = this.container.querySelector('.webgl-canvas');
+                this.nav = this.container.querySelector('.slides-navigation');
+                this.prevBtn = this.container.querySelector('.slider-prev-btn');
+                this.nextBtn = this.container.querySelector('.slider-next-btn');
+
+                // Config
+                this.config = {
+                    duration: 2.5,
+                    autoSpeed: 5000,
+                    interval: 50
+                };
+
+                // State
+                this.currentIndex = 0;
+                this.isTransitioning = false;
+                this.textures = [];
+                this.loaded = false;
+                this.timer = null;
+                this.progressInterval = null;
+                this.enabled = false;
+
+                this.init();
+            }
+
+            async init() {
+                // Setup Navigation
+                this.buildNav();
+
+                // Bind Buttons
+                if (this.prevBtn) {
+                    this.prevBtn.onclick = (e) => {
+                        e.stopPropagation();
+                        this.stopTimer();
+                        this.resetProgress(this.currentIndex);
+                        this.goto((this.currentIndex - 1 + this.slides.length) % this.slides.length);
+                    };
+                }
+                if (this.nextBtn) {
+                    this.nextBtn.onclick = (e) => {
+                        e.stopPropagation();
+                        this.stopTimer();
+                        this.resetProgress(this.currentIndex);
+                        this.goto((this.currentIndex + 1) % this.slides.length);
+                    };
+                }
+
+                // Three.js Setup
+                this.scene = new THREE.Scene();
+                this.camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+                this.renderer = new THREE.WebGLRenderer({ canvas: this.canvas, antialias: false, alpha: false });
+
+                const w = this.container.clientWidth;
+                const h = this.container.clientHeight;
+
+                this.renderer.setSize(w, h);
+                this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+                const vertexShader = `varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`;
+                const fragmentShader = `
+                    uniform sampler2D uTexture1, uTexture2;
+                    uniform float uProgress;
+                    uniform vec2 uResolution, uTexture1Size, uTexture2Size;
+                    
+                    varying vec2 vUv;
+        
+                    vec2 getCoverUV(vec2 uv, vec2 textureSize) {
+                        vec2 s = uResolution / textureSize;
+                        float scale = max(s.x, s.y);
+                        vec2 scaledSize = textureSize * scale;
+                        vec2 offset = (uResolution - scaledSize) * 0.5;
+                        return (uv * uResolution - offset) / scaledSize;
+                    }
+                    
+                    vec4 glassEffect(vec2 uv, float progress) {
+                        float time = progress * 5.0;
+                        vec2 uv1 = getCoverUV(uv, uTexture1Size); 
+                        vec2 uv2 = getCoverUV(uv, uTexture2Size);
+                        
+                        float maxR = length(uResolution) * 0.85; 
+                        float br = progress * maxR;
+                        vec2 p = uv * uResolution; 
+                        vec2 c = uResolution * 0.5;
+                        float d = length(p - c); 
+                        float nd = d / max(br, 0.001);
+                        float param = smoothstep(br + 3.0, br - 3.0, d);
+                        
+                        vec4 img;
+                        if (param > 0.0) {
+                             float ro = 0.08 * pow(smoothstep(0.3, 1.0, nd), 1.5);
+                             vec2 dir = (d > 0.0) ? (p - c) / d : vec2(0.0);
+                             vec2 distUV = uv2 - dir * ro;
+                             distUV += vec2(sin(time + nd * 10.0), cos(time * 0.8 + nd * 8.0)) * 0.015 * nd * param;
+                             
+                             float ca = 0.02 * pow(smoothstep(0.3, 1.0, nd), 1.2);
+                             img = vec4(texture2D(uTexture2, distUV + dir * ca * 1.2).r, texture2D(uTexture2, distUV + dir * ca * 0.2).g, texture2D(uTexture2, distUV - dir * ca * 0.8).b, 1.0);
+                             
+                             float rim = smoothstep(0.95, 1.0, nd) * (1.0 - smoothstep(1.0, 1.01, nd));
+                             img.rgb += rim * 0.08;
+                        } else { 
+                            img = texture2D(uTexture2, uv2); 
+                        }
+                        
+                        vec4 oldImg = texture2D(uTexture1, uv1);
+                        if (progress > 0.95) img = mix(img, texture2D(uTexture2, uv2), (progress - 0.95) / 0.05);
+                        
+                        return mix(oldImg, img, param);
+                    }
+        
+                    void main() {
+                        gl_FragColor = glassEffect(vUv, uProgress);
+                    }
+                `;
+
+                this.material = new THREE.ShaderMaterial({
+                    uniforms: {
+                        uTexture1: { value: null }, uTexture2: { value: null }, uProgress: { value: 0 },
+                        uResolution: { value: new THREE.Vector2(w, h) },
+                        uTexture1Size: { value: new THREE.Vector2(1, 1) }, uTexture2Size: { value: new THREE.Vector2(1, 1) }
+                    },
+                    vertexShader, fragmentShader
+                });
+
+                this.scene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), this.material));
+
+                // Load Textures
+                try {
+                    for (const s of this.slides) {
+                        const t = await this.loadTexture(s);
+                        this.textures.push(t);
+                    }
+                } catch (e) { console.error("Texture Load Error", e); }
+
+                if (this.textures.length >= 2) {
+                    this.material.uniforms.uTexture1.value = this.textures[0];
+                    this.material.uniforms.uTexture2.value = this.textures[1];
+                    this.material.uniforms.uTexture1Size.value = this.textures[0].userData.size;
+                    this.material.uniforms.uTexture2Size.value = this.textures[1].userData.size;
+                    this.loaded = true;
+                    this.enabled = true;
+                    this.startTimer(500);
+                }
+
+                this.animate();
+                new ResizeObserver(() => this.resize()).observe(this.container);
+                document.addEventListener("visibilitychange", () => document.hidden ? this.stopTimer() : (!this.isTransitioning && this.safeStartTimer()));
+            }
+
+            loadTexture(src) {
+                return new Promise((res, rej) => {
+                    new THREE.TextureLoader().load(src, t => {
+                        t.minFilter = THREE.LinearFilter;
+                        t.magFilter = THREE.LinearFilter;
+                        t.userData = { size: new THREE.Vector2(t.image.width, t.image.height) };
+                        res(t);
+                    }, undefined, rej);
+                });
+            }
+
+            buildNav() {
+                this.nav.innerHTML = "";
+                this.slides.forEach((_, i) => {
+                    const el = document.createElement("div");
+                    el.className = "slide-nav-item w-12 h-1";
+                    el.innerHTML = '<div class="slide-progress-fill"></div>';
+                    el.onclick = (e) => {
+                        e.stopPropagation();
+                        if (!this.isTransitioning && i !== this.currentIndex) {
+                            this.stopTimer();
+                            this.resetProgress(this.currentIndex);
+                            this.goto(i);
+                        }
+                    };
+                    this.nav.appendChild(el);
+                });
+                this.updateNav(0);
+            }
+
+            updateNav(idx) { }
+
+            updateProgress(idx, val) {
+                const item = this.nav.children[idx];
+                if (item) {
+                    const f = item.querySelector('.slide-progress-fill');
+                    if (f) { f.style.width = val + '%'; f.style.opacity = 1; }
+                }
+            }
+
+            resetProgress(idx) {
+                const item = this.nav.children[idx];
+                if (item) {
+                    const f = item.querySelector('.slide-progress-fill');
+                    if (f) { f.style.transition = 'width 0.2s'; f.style.width = '0%'; f.style.opacity = 0; }
+                }
+            }
+
+            startTimer(d = 0) {
+                if (!this.loaded || !this.enabled) return;
+                this.stopTimer();
+                const run = () => {
+                    let p = 0;
+                    const inc = (100 / this.config.autoSpeed) * this.config.interval;
+                    this.progressInterval = setInterval(() => {
+                        if (!this.enabled) { this.stopTimer(); return; }
+                        p += inc;
+                        this.updateProgress(this.currentIndex, p);
+                        if (p >= 100) {
+                            clearInterval(this.progressInterval);
+                            this.resetProgress(this.currentIndex);
+                            if (!this.isTransitioning) this.goto((this.currentIndex + 1) % this.slides.length);
+                        }
+                    }, this.config.interval);
+                };
+                if (d > 0) this.timer = setTimeout(run, d); else run();
+            }
+
+            stopTimer() { clearInterval(this.progressInterval); clearTimeout(this.timer); }
+            safeStartTimer() { this.startTimer(0); }
+
+            goto(idx) {
+                if (this.isTransitioning || idx === this.currentIndex) return;
+                this.stopTimer();
+                this.resetProgress(this.currentIndex);
+                const curT = this.textures[this.currentIndex];
+                const tarT = this.textures[idx];
+                this.isTransitioning = true;
+                this.material.uniforms.uTexture1.value = curT;
+                this.material.uniforms.uTexture2.value = tarT;
+                this.material.uniforms.uTexture1Size.value = curT.userData.size;
+                this.material.uniforms.uTexture2Size.value = tarT.userData.size;
+                this.material.uniforms.uProgress.value = 0;
+                this.currentIndex = idx;
+                gsap.to(this.material.uniforms.uProgress, {
+                    value: 1, duration: this.config.duration, ease: "power2.inOut",
+                    onComplete: () => {
+                        this.material.uniforms.uProgress.value = 0;
+                        this.material.uniforms.uTexture1.value = tarT;
+                        this.material.uniforms.uTexture1Size.value = tarT.userData.size;
+                        this.isTransitioning = false;
+                        this.startTimer(100);
+                    }
+                });
+            }
+
+            resize() {
+                const w = this.container.clientWidth;
+                const h = this.container.clientHeight;
+                this.renderer.setSize(w, h);
+                this.material.uniforms.uResolution.value.set(w, h);
+            }
+
+            animate() { requestAnimationFrame(() => this.animate()); this.renderer.render(this.scene, this.camera); }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // The Hub Slider Init
+            const hubImgs = [
+                'https://cdn.prod.website-files.com/6943babac483cf456001ae48/6954bf85d8f8b5ed61dd3056_hub2.jpg',
+                'https://cdn.prod.website-files.com/6943babac483cf456001ae48/6954bf85d8f2354c8942980b_Hub1.jpg',
+                'https://cdn.prod.website-files.com/6943babac483cf456001ae48/6954bf8531b345c8a0f8f606_hub4.jpg'
+            ];
+            new WebGLSlider('hub-webgl-container', hubImgs);
+        });
+    </script>
+</body>
+
+</html>

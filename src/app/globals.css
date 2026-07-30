@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+:root {
+  --background: #F4F7FA;
+  --foreground: #1A1A1A;
+  --muted: #4A4F55;
+  --accent: #7A8087;
+  --border: #E6ECF2;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-border-custom: var(--border);
+  --font-luxury: var(--font-playfair);
+  --font-sans: var(--font-jakarta);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  height: auto !important;
+  min-height: 100vh;
+  overflow-x: clip !important;
+  overflow-y: visible !important;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+main {
+  overflow-x: clip !important;
+  overflow-y: visible !important;
+}
+
+/* Typography Consistency Classes */
+
+.heading-primary {
+  @apply font-luxury text-5xl md:text-8xl lg:text-9xl leading-none;
+}
+
+.heading-secondary {
+  @apply font-luxury text-4xl md:text-6xl lg:text-7xl leading-tight;
+}
+
+.heading-tertiary {
+  @apply font-luxury text-2xl md:text-3xl lg:text-4xl;
+}
+
+.text-body-primary {
+  @apply text-lg md:text-xl leading-relaxed;
+}
+
+.text-body-secondary {
+  @apply text-muted text-base md:text-lg leading-relaxed;
+}
+
+.text-label {
+  @apply text-[10px] md:text-xs uppercase tracking-[0.4em] font-bold;
+}
+
+.text-pull-quote {
+  @apply font-luxury italic text-2xl md:text-4xl leading-relaxed;
+}
+
+/* Custom Scrollbar */
+.hide-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.hide-scroll {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Base Styles */
+h1, h2, h3, h4, h5, h6 {
+  @apply font-luxury;
+}
+
+p {
+  @apply font-sans;
+}
+
+.nav-link {
+  transition: all 0.5s ease;
+}
+
+.nav-link:hover {
+  transform: translateX(15px);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.anim-char {
+  display: inline-block;
+  opacity: 0;
+  white-space: pre;
+}
+
+.home2-card {
+  height: 100vh;
+  width: 100%;
+  display: flex;
+  position: relative;
+  overflow: hidden;
+}
+
+.interactive-area {
+  cursor: none;
+}

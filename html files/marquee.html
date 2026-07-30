@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+    <title>Abhisarga - Marquee Properties</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:wght@200..800&display=swap"
+        rel="stylesheet">
+
+    <!-- Three.js (Module required for modern shader approach if using standard Three.js loader in some contexts, but sticking to provided v128 or newer) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <style>
+        .font-luxury {
+            font-family: 'Playfair Display', serif;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        /* Stop horizontal dragging/scrolling while keeping design exactly the same */
+        html,
+        body {
+            overflow-x: hidden;
+            width: 100%;
+            position: relative;
+            margin: 0;
+            padding: 0;
+            background-color: #F4F7FA;
+        }
+
+        #shader-container canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+    </style>
+</head>
+
+<body class="bg-[#F4F7FA]">
+    <div class="min-h-screen bg-[#F4F7FA] overflow-hidden w-full">
+        <div class="relative h-screen flex items-center justify-center bg-black">
+
+            <!-- Shader Background -->
+            <div id="shader-container" class="absolute inset-0 z-0"></div>
+
+            <!-- Gradient Overlay (Adjusted for visibility) -->
+            <div
+                class="absolute inset-0 bg-gradient-to-b from-black/50 via-transparent to-[#F4F7FA] z-1 pointer-events-none">
+            </div>
+
+            <!-- Hero Content -->
+            <div class="relative z-10 text-center space-y-8 md:space-y-12 px-6 w-full pointer-events-none">
+                <span
+                    class="text-white tracking-[0.4em] md:tracking-[0.8em] uppercase text-[10px] md:text-xs font-bold block mb-4 px-4 md:px-6 py-2 bg-black/80 backdrop-blur-md rounded-full inline-block shadow-lg pointer-events-auto">BY
+                    INVITATION ONLY</span>
+
+                <h1
+                    class="text-6xl sm:text-7xl md:text-[8rem] lg:text-[10rem] font-luxury italic leading-none text-white drop-shadow-2xl">
+                    Marquee
+                </h1>
+
+                <div class="max-w-4xl mx-auto space-y-6 text-white">
+                    <p class="text-lg md:text-2xl font-luxury leading-relaxed italic opacity-90 drop-shadow-md">
+                        "Abhisarga was ideated to be the most niche real estate player in the country, towards which we
+                        strive with every project."
+                    </p>
+                    <p class="text-white/70 tracking-[0.4em] text-[10px] uppercase font-bold drop-shadow-md">EXCLUSIVE
+                        CONCEPT
+                        DEVELOPMENTS</p>
+                </div>
+                <div class="pt-6 md:pt-12 pointer-events-auto">
+                    <button
+                        class="group relative px-10 md:px-16 py-4 md:py-6 bg-black text-white border border-white/20 font-bold tracking-[0.3em] overflow-hidden hover:bg-zinc-800 transition-all shadow-2xl rounded-lg cursor-pointer">
+                        <span class="relative z-10 uppercase text-sm md:text-base">PARTICIPATE</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <section class="py-20 md:py-40 px-6 bg-[#FFFFFF] relative z-20">
+            <div class="max-w-7xl mx-auto">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 md:gap-32 items-center">
+                    <div class="space-y-12 md:space-y-16">
+                        <div class="space-y-6">
+                            <h2 class="text-4xl md:text-5xl lg:text-7xl font-luxury leading-tight text-[#1A1A1A]">
+                                Participation
+                                Profile</h2>
+                            <div class="flex items-center gap-4 md:gap-6">
+                                <div class="h-[1px] w-8 md:w-12 bg-black"></div>
+                                <p class="text-black font-bold text-xl md:text-3xl tracking-tighter uppercase">Starting
+                                    at 100M USD
+                                </p>
+                            </div>
+                        </div>
+                        <p class="text-[#4A4F55] text-lg md:text-xl leading-relaxed font-light">
+                            Abhisarga brings marquee properties from around the Globe (London, Paris, Los Angeles,
+                            Hyderabad and Delhi). These developments are available only through the Company.
+                        </p>
+                        <p
+                            class="text-[#1A1A1A] text-base md:text-lg leading-relaxed font-bold italic border-l-4 border-black pl-6 md:pl-8">
+                            With ticket sizes starting at 100 Million USD, Abhisarga is the chosen partner for market
+                            leaders.
+                        </p>
+                        <div
+                            class="grid grid-cols-1 sm:grid-cols-2 gap-y-8 md:gap-y-12 gap-x-8 border-t border-[#E6ECF2] pt-12 md:pt-16">
+                            <div class="space-y-1 group cursor-default">
+                                <span class="text-[10px] tracking-[0.3em] text-black uppercase font-bold">Historic
+                                    Estates</span>
+                                <h3
+                                    class="text-2xl md:text-3xl font-luxury text-[#1A1A1A] md:group-hover:translate-x-2 transition-transform">
+                                    London</h3>
+                            </div>
+                            <div class="space-y-1 group cursor-default">
+                                <span class="text-[10px] tracking-[0.3em] text-black uppercase font-bold">Luxury
+                                    Penthouse</span>
+                                <h3
+                                    class="text-2xl md:text-3xl font-luxury text-[#1A1A1A] md:group-hover:translate-x-2 transition-transform">
+                                    Paris</h3>
+                            </div>
+                            <div class="space-y-1 group cursor-default">
+                                <span class="text-[10px] tracking-[0.3em] text-black uppercase font-bold">Elite
+                                    Enclaves</span>
+                                <h3
+                                    class="text-2xl md:text-3xl font-luxury text-[#1A1A1A] md:group-hover:translate-x-2 transition-transform">
+                                    Los Angeles</h3>
+                            </div>
+                            <div class="space-y-1 group cursor-default">
+                                <span class="text-[10px] tracking-[0.3em] text-black uppercase font-bold">Concept
+                                    Residences</span>
+                                <h3
+                                    class="text-2xl md:text-3xl font-luxury text-[#1A1A1A] md:group-hover:translate-x-2 transition-transform">
+                                    Hyderabad</h3>
+                            </div>
+                            <div class="space-y-1 group cursor-default">
+                                <span class="text-[10px] tracking-[0.3em] text-black uppercase font-bold">Prime
+                                    Diplomatic</span>
+                                <h3
+                                    class="text-2xl md:text-3xl font-luxury text-[#1A1A1A] md:group-hover:translate-x-2 transition-transform">
+                                    Delhi</h3>
+                            </div>
+                            <div class="space-y-1 group cursor-default">
+                                <span class="text-[10px] tracking-[0.3em] text-black uppercase font-bold">Commercial
+                                    Landmarks</span>
+                                <h3
+                                    class="text-2xl md:text-3xl font-luxury text-[#1A1A1A] md:group-hover:translate-x-2 transition-transform">
+                                    Gurgaon</h3>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="relative mt-12 lg:mt-0">
+                        <div class="aspect-[3/4] rounded-3xl overflow-hidden border border-[#E6ECF2] shadow-2xl">
+                            <img src="https://cdn.prod.website-files.com/6943babac483cf456001ae48/6953b307f871dd0d014c6219_marquee-properties.jpg"
+                                class="w-full h-full object-cover" alt="Global Property" />
+                        </div>
+                        <div
+                            class="absolute -bottom-6 -left-6 md:-bottom-12 md:-left-12 w-48 sm:w-64 md:w-80 aspect-square bg-[#1A1A1A] border border-white/10 rounded-2xl flex flex-col items-center justify-center p-6 md:p-12 text-center rotate-2 shadow-2xl text-white">
+                            <p class="text-white font-luxury text-xl md:text-3xl italic mb-4">"Niche."</p>
+                            <p
+                                class="text-[9px] md:text-[10px] tracking-widest text-white/70 leading-relaxed uppercase font-bold">
+                                The
+                                world-class selection of high stature assets.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        class ShaderAnimation {
+            constructor(containerId) {
+                this.container = document.getElementById(containerId);
+                if (!this.container) return;
+
+                this.scene = null;
+                this.camera = null;
+                this.renderer = null;
+                this.uniforms = null;
+                this.requestId = null;
+                this.texture = null;
+
+                // Animation state
+                this.mouse = new THREE.Vector2(0.5, 0.5);
+                this.currentMouse = new THREE.Vector2(0.5, 0.5);
+                this.drag = new THREE.Vector2(0, 0);
+
+                this.init();
+            }
+
+            async init() {
+                // Use the image provided in the original code
+                const imgSrc = "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&q=80&w=2000";
+                
+                try {
+                    this.texture = await new Promise((resolve, reject) => {
+                        const loader = new THREE.TextureLoader();
+                        loader.crossOrigin = 'anonymous';
+                        loader.load(imgSrc, (t) => {
+                            t.wrapS = t.wrapT = THREE.RepeatWrapping;
+                            t.userData = { width: t.image.width, height: t.image.height };
+                            resolve(t);
+                        }, undefined, reject);
+                    });
+                } catch (e) {
+                    console.error("Failed to load background image", e);
+                }
+
+                this.camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+                this.scene = new THREE.Scene();
+
+                this.uniforms = {
+                    uTexture: { value: this.texture },
+                    uMouse: { value: new THREE.Vector2(0.5, 0.5) },
+                    uResolution: { value: new THREE.Vector2(window.innerWidth, window.innerHeight) },
+                    uImageSize: { value: this.texture ? new THREE.Vector2(this.texture.userData.width, this.texture.userData.height) : new THREE.Vector2(2000, 1333) },
+                    uTime: { value: 0 },
+                    uVelocity: { value: 0 },
+                    uDrag: { value: new THREE.Vector2(0, 0) }
+                };
+
+                const vertexShader = `
+                    varying vec2 vUv;
+                    void main() {
+                        vUv = uv;
+                        gl_Position = vec4(position, 1.0);
+                    }
+                `;
+
+                const fragmentShader = `
+                    uniform sampler2D uTexture;
+                    uniform vec2 uMouse;
+                    uniform vec2 uResolution;
+                    uniform vec2 uImageSize;
+                    uniform float uTime;
+                    uniform float uVelocity;
+                    uniform vec2 uDrag;
+                    varying vec2 vUv;
+
+                    vec2 getCoverUv(vec2 uv, vec2 resolution, vec2 imageSize) {
+                        vec2 ratio = vec2(
+                            min((resolution.x / resolution.y) / (imageSize.x / imageSize.y), 1.0),
+                            min((resolution.y / resolution.x) / (imageSize.y / imageSize.x), 1.0)
+                        );
+                        return vec2(
+                            uv.x * ratio.x + (1.0 - ratio.x) * 0.5,
+                            uv.y * ratio.y + (1.0 - ratio.y) * 0.5
+                        );
+                    }
+
+                    vec3 mod289(vec3 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
+                    vec2 mod289(vec2 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
+                    vec3 permute(vec3 x) { return mod289(((x*34.0)+1.0)*x); }
+
+                    float snoise(vec2 v) {
+                        const vec4 C = vec4(0.211324865405187, 0.366025403784439, -0.577350269189626, 0.024390243902439);
+                        vec2 i  = floor(v + dot(v, C.yy));
+                        vec2 x0 = v -   i + dot(i, C.xx);
+                        vec2 i1;
+                        i1 = (x0.x > x0.y) ? vec2(1.0, 0.0) : vec2(0.0, 1.0);
+                        vec4 x12 = x0.xyxy + C.xxzz;
+                        x12.xy -= i1;
+                        i = mod289(i);
+                        vec3 p = permute(permute(i.y + vec3(0.0, i1.y, 1.0)) + i.x + vec3(0.0, i1.x, 1.0));
+                        vec3 m = max(0.5 - vec3(dot(x0,x0), dot(x12.xy,x12.xy), dot(x12.zw,x12.zw)), 0.0);
+                        m = m*m;
+                        m = m*m;
+                        vec3 x = 2.0 * fract(p * C.www) - 1.0;
+                        vec3 h = abs(x) - 0.5;
+                        vec3 a0 = x - floor(x + 0.5);
+                        float m0 = 1.0 - 0.5 * (a0.x*a0.x + h.x*h.x);
+                        float m1 = 1.0 - 0.5 * (a0.y*a0.y + h.y*h.y);
+                        float m2 = 1.0 - 0.5 * (a0.z*a0.z + h.z*h.z);
+                        vec3 g;
+                        g.x  = a0.x  * x0.x  + h.x  * x0.y;
+                        g.yz = a0.yz * x12.xz + h.yz * x12.yw;
+                        return 130.0 * dot(m, g);
+                    }
+
+                    void main() {
+                        vec2 uv = getCoverUv(vUv, uResolution, uImageSize);
+                        
+                        float dist = distance(uMouse, uv);
+                        float radius = 0.35; 
+                        float strength = smoothstep(radius, 0.0, dist);
+                        
+                        float noise = snoise(uv * 3.0 + uTime * 0.2) * 0.02;
+                        vec2 displacement = uDrag * strength * 0.4;
+                        displacement += noise * strength;
+
+                        float r = texture2D(uTexture, uv - displacement * 1.05).r;
+                        float g = texture2D(uTexture, uv - displacement * 1.0).g;
+                        float b = texture2D(uTexture, uv - displacement * 0.95).b;
+                        
+                        gl_FragColor = vec4(r, g, b, 1.0);
+                    }
+                `;
+
+                const material = new THREE.ShaderMaterial({
+                    uniforms: this.uniforms,
+                    vertexShader,
+                    fragmentShader
+                });
+
+                const mesh = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), material);
+                this.scene.add(mesh);
+
+                this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+                this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+                this.container.appendChild(this.renderer.domElement);
+
+                this.handleResize();
+                window.addEventListener('resize', () => this.handleResize());
+                window.addEventListener('mousemove', (e) => this.handleMouseMove(e));
+
+                this.animate();
+            }
+
+            handleMouseMove(e) {
+                const x = e.clientX / window.innerWidth;
+                const y = 1.0 - (e.clientY / window.innerHeight);
+                this.mouse.set(x, y);
+            }
+
+            handleResize() {
+                if (!this.container || !this.renderer) return;
+                const width = this.container.clientWidth;
+                const height = this.container.clientHeight;
+                this.renderer.setSize(width, height);
+                this.uniforms.uResolution.value.set(width, height);
+            }
+
+            animate() {
+                this.requestId = requestAnimationFrame(() => this.animate());
+                
+                const dist = this.currentMouse.distanceTo(this.mouse);
+
+                const targetDragX = (this.mouse.x - this.currentMouse.x);
+                const targetDragY = (this.mouse.y - this.currentMouse.y);
+
+                this.drag.x += (targetDragX - this.drag.x) * 0.1;
+                this.drag.y += (targetDragY - this.drag.y) * 0.1;
+
+                this.uniforms.uDrag.value.copy(this.drag);
+                
+                this.currentMouse.lerp(this.mouse, 0.08);
+                this.uniforms.uMouse.value.copy(this.currentMouse);
+                this.uniforms.uVelocity.value = dist;
+                this.uniforms.uTime.value += 0.01;
+
+                this.renderer.render(this.scene, this.camera);
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            new ShaderAnimation('shader-container');
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+    <title>Abhisarga - Header</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:wght@200..800&display=swap" rel="stylesheet">
+    <style>
+        .font-luxury { font-family: 'Playfair Display', serif; }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        
+        html, body { 
+            overflow-x: hidden; 
+            width: 100%;
+            position: relative;
+        }
+
+        .nav-link {
+            transition: all 0.5s ease;
+        }
+        
+        .nav-link:hover {
+            transform: translateX(15px);
+        }
+    </style>
+</head>
+<body class="bg-transparent">
+    <div class="fixed top-4 left-4 md:top-8 md:left-8 z-[60]">
+        <a href="/" class="text-xl md:text-2xl font-luxury font-bold tracking-widest text-[#000000] hover:opacity-70 transition-opacity">
+          ABHISARGA
+        </a>
+    </div>
+
+    <div class="fixed top-4 right-4 md:top-8 md:right-8 z-[99] flex flex-col gap-3 md:gap-4">
+        <button 
+          id="menu-btn"
+          class="w-10 h-10 md:w-12 md:h-12 bg-black/10 backdrop-blur-md rounded-full flex items-center justify-center hover:bg-black transition-all duration-300 group"
+        >
+          <div class="flex flex-col gap-1">
+            <span id="menu-line-1" class="h-0.5 w-5 md:w-6 transition-transform bg-black group-hover:bg-white"></span>
+            <span id="menu-line-2" class="h-0.5 w-3 md:w-4 self-end transition-opacity bg-black group-hover:bg-white"></span>
+            <span id="menu-line-3" class="h-0.5 w-5 md:w-6 transition-transform bg-black group-hover:bg-white"></span>
+          </div>
+        </button>
+
+        <button
+  onclick="window.open('https://maps.google.com/?q=52/123+Basement+C+R+Park+Chittaranjan+Park+New+Delhi+110019','_blank')"
+  class="w-10 h-10 md:w-12 md:h-12 bg-black/10 backdrop-blur-md rounded-full flex items-center justify-center hover:bg-black transition-all group"
+>
+  <svg class="w-4 h-4 md:w-5 md:h-5 text-black group-hover:text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+  </svg>
+</button>
+
+    </div>
+
+    <div id="menu-overlay" class="fixed inset-0 bg-[#FFFFFF] z-50 transition-transform duration-700 ease-in-out translate-x-full overflow-y-auto">
+        <div class="min-h-full flex flex-col items-center justify-center gap-6 md:gap-8 py-20">
+            <a href="/construction" class="nav-link text-3xl md:text-6xl font-luxury hover:text-black transition-all text-black/30 text-center px-4 uppercase">Construction</a>
+            <a href="/development
+" class="nav-link text-3xl md:text-6xl font-luxury hover:text-black transition-all text-black/30 text-center px-4 uppercase">Development</a>
+            <a href="/marquee" class="nav-link text-3xl md:text-6xl font-luxury hover:text-black transition-all text-black/30 text-center px-4 uppercase">Marquee Properties</a>
+            <a href="architecture" class="nav-link text-3xl md:text-6xl font-luxury hover:text-black transition-all text-black/30 text-center px-4 uppercase">Architecture</a>
+            <a href="design" class="nav-link text-3xl md:text-6xl font-luxury hover:text-black transition-all text-black/30 text-center px-4 uppercase">Design</a>
+            <a href="/management" class="nav-link text-3xl md:text-6xl font-luxury hover:text-black transition-all text-black/30 text-center px-4 uppercase">Management</a>
+          
+          <div class="mt-8 md:mt-12 flex gap-8">
+            <a href="#" class="text-black/40 hover:text-black transition-colors font-bold tracking-widest text-xs md:text-sm uppercase">Instagram</a>
+            <a href="#" class="text-black/40 hover:text-black transition-colors font-bold tracking-widest text-xs md:text-sm uppercase">Linkedin</a>
+          </div>
+        </div>
+    </div>
+
+    <script>
+        const menuBtn = document.getElementById('menu-btn');
+        const menuOverlay = document.getElementById('menu-overlay');
+        const line1 = document.getElementById('menu-line-1');
+        const line2 = document.getElementById('menu-line-2');
+        const line3 = document.getElementById('menu-line-3');
+        const navLinks = document.querySelectorAll('.nav-link');
+        let isOpen = false;
+
+        function toggleMenu() {
+            isOpen = !isOpen;
+            if (isOpen) {
+                menuOverlay.classList.remove('translate-x-full');
+                menuOverlay.classList.add('translate-x-0');
+                
+                // Animate Burger to White X
+                line1.classList.remove('bg-black');
+                line1.classList.add('bg-white', 'rotate-45', 'translate-y-1.5');
+                
+                line2.classList.remove('bg-black');
+                line2.classList.add('opacity-0');
+                
+                line3.classList.remove('bg-black');
+                line3.classList.add('bg-white', '-rotate-45', '-translate-y-1.5');
+            } else {
+                menuOverlay.classList.remove('translate-x-0');
+                menuOverlay.classList.add('translate-x-full');
+                
+                // Reset Burger to Black
+                line1.classList.remove('bg-white', 'rotate-45', 'translate-y-1.5');
+                line1.classList.add('bg-black');
+                
+                line2.classList.remove('opacity-0');
+                line2.classList.add('bg-black');
+                
+                line3.classList.remove('bg-white', '-rotate-45', '-translate-y-1.5');
+                line3.classList.add('bg-black');
+            }
+        }
+
+        menuBtn.addEventListener('click', toggleMenu);
+
+        // Close menu when a link is clicked
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if(isOpen) toggleMenu();
+            });
+            
+            // Apply active styling based on URL
+            if(window.location.href === link.href) {
+                link.classList.remove('text-black/30');
+                link.classList.add('text-black', 'font-bold');
+            }
+        });
+    </script>
+</body>
+</html>
